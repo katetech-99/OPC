@@ -1,193 +1,266 @@
-# OPC 产品说明
+<a name="readme-top"></a>
+
+<div align="center">
+  <h1 align="center">OPC</h1>
+  <p align="center">
+    A terminal-based One Person Company that turns a founder request into a
+    coordinated product delivery.
+  </p>
+</div>
+
+<div align="center">
+  <a href="https://www.npmjs.com/package/@katetech-99/opc"><img src="https://img.shields.io/npm/v/@katetech-99/opc?style=for-the-badge&color=blue" alt="npm version"></a>
+  <a href="https://github.com/katetech-99/OPC/blob/main/LICENSE"><img src="https://img.shields.io/github/license/katetech-99/OPC?style=for-the-badge&color=blue" alt="MIT License"></a>
+  <a href="https://github.com/katetech-99/OPC"><img src="https://img.shields.io/badge/GitHub-OPC-000?logo=github&style=for-the-badge" alt="GitHub repository"></a>
+  <br>
+  <a href="https://docs.astral.sh/uv/"><img src="https://img.shields.io/badge/runtime-uv-000?style=for-the-badge" alt="uv runtime"></a>
+  <a href="https://github.com/Fission-AI/OpenSpec"><img src="https://img.shields.io/badge/spec-OpenSpec-000?style=for-the-badge" alt="OpenSpec inspired"></a>
+  <a href="https://github.com/google-labs-code/stitch-sdk"><img src="https://img.shields.io/badge/design-Stitch-000?style=for-the-badge" alt="Stitch SDK"></a>
+  <hr>
+</div>
 
-OPC 是一个面向个人创业者、独立开发者和小型业务团队的 AI 公司原型。它把一个人的自然语言需求转化为一组有分工、有边界、有协作流程的员工任务，让用户像老板一样提出业务目标，由团队完成产品理解、方案设计、实现、测试、审查和交付总结。
+OPC is a CLI product for people who want to run a small AI product team from a
+terminal. You talk to **Olivia**, your executive assistant. Olivia turns your
+plain-language request into coordinated work across product, business, risk,
+interface, design, implementation, testing, review, and final delivery.
 
-OPC 的核心目标不是让用户学习提示词工程，而是让用户用真实业务语言描述问题，并获得可检查、可迭代、可交付的产品结果。
+The goal is simple: you should be able to speak like a boss, not like a prompt
+engineer.
 
-## 产品定位
+OPC is powered by the OpenHands SDK, uses a lightweight OpenSpec-style planning
+layer, and can connect to Stitch for interface exploration when configured.
 
-OPC 是一个“一个人公司”的工作系统。用户只需要和 Olivia 对话，Olivia 作为私人秘书和执行入口，负责理解老板需求、澄清目标、协调团队，并把任务交给合适的员工。
+## What OPC is for
 
-它适合处理以下类型的工作：
+Use OPC when you want an AI team to build or improve a small software product,
+prototype, internal tool, landing page, or purpose-built business agent.
 
-- 从客户需求出发，设计并实现一个具体的软件原型。
-- 为某个业务场景设计专用智能体或内部工具。
-- 为已有项目继续迭代，而不是每次从零开始。
-- 让不同模型分别承担规划、开发、测试、审查等职责。
-- 让最终交付面向老板和客户，而不是暴露内部运行日志。
+OPC is designed for tasks such as:
 
-OPC 更像一个小型产品团队，而不是单个编码助手。
+- Turning a customer problem into a scoped product prototype.
+- Building a local software tool from a business description.
+- Creating a polished homepage or interface concept.
+- Revising an existing project after the first delivery is not good enough.
+- Keeping product, engineering, testing, and review roles separated.
+- Producing a boss-facing delivery report instead of an internal agent log.
 
-## 核心特点
+## How it works
 
-### 单一入口
+OPC is organized as a small company with named employees:
 
-用户只需要和 Olivia 对话。Olivia 承担私人秘书的角色，把老板的自然语言需求转化为团队可以执行的任务。
+- **Olivia** receives your request and protects your attention.
+- **Victoria** checks whether the work makes business sense.
+- **Nora** turns the request into a product spec.
+- **Maya** handles interface direction and Stitch-assisted design thinking.
+- **Leo** looks for risk, edge cases, and operational problems.
+- **Sophie** validates customer success and delivery expectations.
+- **Ada** designs the technical approach.
+- **Miles** turns the spec into an implementation task plan.
+- **Devin** writes the code.
+- **Tess** tests the result.
+- **Quinn** reviews the diff and decides whether changes are mergeable.
+- **Iris** writes the final boss-facing delivery report.
 
-这种设计避免用户同时管理多个智能体，也避免用户被团队内部流程、提示词、日志和中间产物打扰。
+The team runs as an actor-style workflow. Each employee has a role, prompt
+profile, task inbox, and boundaries. Employees pass work to each other through
+task handoffs instead of all sharing one uncontrolled conversation.
 
-### 员工各司其职
+## Quick Start
 
-OPC 将产品开发拆成多个明确职责：
+Install OPC globally:
 
-- Olivia 负责需求接收、任务编排和老板注意力保护。
-- Victoria 负责商业合理性、价值判断和范围控制。
-- Nora 负责产品规格、能力定义和需求结构化。
-- Maya 负责界面需求、视觉方向和 Stitch 设计协作。
-- Leo 负责风险识别、边界条件和安全约束。
-- Sophie 负责客户成功、验收口径和交付可理解性。
-- Ada 负责技术架构和实现方案。
-- Miles 负责任务拆解和开发计划。
-- Devin 负责代码实现。
-- Tess 负责测试、验证和质量反馈。
-- Quinn 负责代码审查和合并判断。
-- Iris 负责最终交付报告，面向老板说明实际成果。
+```bash
+npm install -g @katetech-99/opc
+```
 
-每个员工都有独立的职责提示词和行为边界，避免开发者越权审查、审查者读取运行日志、测试者随意修改代码等问题。
+OPC uses `uv` to run its Python workspace:
 
-### Actor 式协作流程
+```bash
+uv --version
+```
 
-OPC 使用类似 actor 模型的协作方式。每个员工有自己的任务清单，员工之间通过向对方提交任务进行协作。
+If `uv` is missing, install it from the official uv documentation:
 
-这种方式比简单流水线更灵活：
+```bash
+curl -LsSf https://astral.sh/uv/install.sh | sh
+```
 
-- 可以让业务、风险、界面和客户成功等角色并行工作。
-- 可以让开发、测试、审查形成质量闭环。
-- 可以在老板中途修改需求时打断当前工作并重新组织任务。
-- 可以保留每个项目的上下文，支持后续继续迭代。
+Configure your LLM and optional Stitch credentials:
 
-### 规范先行
+```bash
+opc setup
+```
+
+The setup wizard also helps you assign different models to different
+employees. The recommended path is a two-model setup: one stronger model for
+product/build work and one different model for review, testing, risk, planning,
+and delivery.
+
+Start OPC from the project directory you want the team to work on:
+
+```bash
+cd /path/to/customer-project
+opc
+```
+
+Or pass a workspace explicitly:
+
+```bash
+opc /path/to/customer-project
+```
+
+Then speak to Olivia naturally:
 
-OPC 借鉴 OpenSpec 的思想，在写代码之前先形成轻量级规范层。团队会先明确老板意图、产品目标、能力边界、界面需求、风险点和验收信号，再进入实现阶段。
+```text
+We have a local coffee brand that wants a high-end homepage for subscription
+beans. Make it feel premium, warm, and conversion-focused. I only need a local
+prototype, but it should look like something I can show the client.
+```
 
-这样做可以减少“需求只存在聊天记录里”的不确定性，让后续开发、测试和审查都有共同依据。
+## Configuration
 
-### 质量门禁
+The setup wizard writes:
 
-OPC 内置测试和审查环节。Devin 完成实现后，Tess 负责验证，Quinn 负责审查 diff 和合并判断。
+```text
+~/.opc/config.env
+```
 
-审查阶段有明确限制：
+Required values:
 
-- 只能基于目标工作区的实际代码状态审查。
-- 只能查看必要的 git status、git diff 和有限文件结构。
-- 禁止读取运行日志、事件记录、conversation history 和内部持久化目录。
-- 开发和审查不能使用同一个模型。
+```text
+OPENAI_BASE_URL
+OPENAI_API_KEY
+```
 
-这些约束是为了让审查更接近真实工程审查，而不是让模型回看自己的思考日志。
+Optional Stitch values:
 
-### 工作区隔离
+```text
+STITCH_API_KEY
+STITCH_ACCESS_TOKEN
+GOOGLE_CLOUD_PROJECT
+```
 
-OPC 区分安装目录、启动目录、业务 workspace、git root、运行产物目录和临时隔离目录。
+Employee model values are optional. If you do not set them, OPC uses sensible
+defaults. To configure them interactively:
 
-当目标目录适合作为 git 工作区时，OPC 会使用独立 worktree 执行任务；当目标目录不是可靠 git 工作树时，OPC 会创建隔离 snapshot 并初始化本地 baseline。
+```bash
+opc models setup
+```
 
-这可以避免把工具自身目录、缓存目录、父级仓库或运行产物目录误当成业务项目来修改。
+For server deployment, set per-employee environment variables:
 
-### 可中断和可迭代
+```text
+OPC_MODEL_OLIVIA=openai/qwen-latest
+OPC_MODEL_DEVIN=openai/qwen-latest
+OPC_MODEL_TESS=openai/deepseek-medium
+OPC_MODEL_QUINN=openai/deepseek-medium
+```
 
-老板可以在团队工作过程中打断当前任务，提出新的要求或修正方向。OPC 会停止当前运行，并将新要求作为更高优先级输入重新交给 Olivia。
+Devin writes code and Quinn reviews code, so OPC requires those two employees
+to use different models.
 
-对于已经交付过的项目，OPC 可以保存项目上下文。老板可以对旧成果继续提出意见，例如“界面不够高级”“功能缺了一块”“交付形式不适合客户演示”，团队会在已有项目基础上继续优化。
+Environment variables override values in `~/.opc/config.env`.
 
-### 多模型员工配置
+Useful setup commands:
 
-OPC 支持为不同员工配置不同模型。比如让更强的模型承担产品理解、架构设计和代码实现，让更快或更便宜的模型承担测试、风险分析、审查和交付总结。
+```bash
+opc setup
+opc models
+opc models setup
+opc models reset
+opc doctor
+opc config
+opc config path
+opc --version
+```
 
-这种设计让团队可以根据员工职责分配模型能力，而不是所有角色共享同一个模型。
+## Interactive commands
 
-同时，OPC 强制要求 Devin 和 Quinn 使用不同模型，以降低开发与审查同源带来的质量风险。
+Inside the OPC CLI:
 
-### 界面设计协作
+```text
+/help                 Show commands.
+/workflow             Show the current company workflow.
+/employees            Show employees and prompt files.
+/models               Show employee model assignments.
+/models setup         Configure employee models.
+/edit <name>          Edit an employee's soul prompt.
+/edit <name> system   Edit an employee's system suffix prompt.
+/project new <name>   Create a project context.
+/project open <slug>  Restore a previous project context.
+/project status       Show the current project context.
+/repo <path>          Change target workspace.
+/status               Show current workspace and project state.
+/exit                 Leave OPC.
+```
 
-Maya 负责判断任务是否需要界面，并在需要时形成界面方向、页面状态、交互重点和设计交付约束。
+While the team is working:
 
-当 Stitch 能力可用时，Maya 可以把它作为界面探索和视觉方向辅助工具。OPC 的目标不是只做简单页面，而是让前端成果更接近可展示、可评审、可继续开发的产品雏形。
+```text
+/interrupt <request>  Stop the current run and restart with new direction.
+/revise               Enter a multi-line revision.
+/status               Show which employees are working or waiting.
+/cancel               Stop the current run.
+```
 
-### 老板视角交付
+## Workspaces and artifacts
 
-OPC 的最终输出由 Iris 负责整理。交付报告不以“团队执行状态”为中心，而是回答老板真正关心的问题：
+OPC keeps installation files, user workspaces, and run artifacts separate.
 
-- 实际做出来了什么。
-- 是否满足客户需求。
-- 如何查看或演示成果。
-- 哪些能力已经完成。
-- 哪些风险、限制或后续工作需要注意。
+By default, npm-installed OPC stores run records and isolated workspaces here:
 
-内部 artifacts、运行日志和员工过程不会被当成最终交付主体。
+```text
+~/.opc/artifacts/my_team
+```
 
-## 主要功能
+You can override this location:
 
-### 自然语言任务下发
+```bash
+export OPC_ARTIFACTS_DIR=/path/to/opc-artifacts
+```
 
-老板可以用真实业务语言提出需求，不需要按照固定模板描述任务。OPC 会将模糊需求转化为团队内部可以执行的结构化目标。
+When possible, OPC creates a git worktree for each task. If the target workspace
+is not a safe git worktree, OPC creates an isolated snapshot with a local git
+baseline. This avoids treating the npm installation directory, a parent home
+directory repo, or a cache directory as the product workspace.
 
-### 产品需求整理
+## Delivery style
 
-团队会识别目标客户、业务背景、核心问题、期望成果、范围边界、成功信号和开放问题。
+OPC's final output is written for the boss:
 
-### 业务价值判断
+- What was actually built.
+- Whether the result satisfies the customer request.
+- How to run or inspect the product.
+- What risks remain.
+- What should happen next.
 
-Victoria 会判断任务是否有明确业务价值，是否过度宽泛，是否需要收缩范围，是否适合当前阶段做成原型或工具。
+Internal logs, event JSON, and run directories are not treated as product
+deliverables.
 
-### 产品规格生成
+## Development
 
-Nora 会将需求组织为产品能力、用户路径、约束条件和验收标准，让开发不只依赖聊天上下文。
+This package is built from a uv-managed Python workspace with a Node launcher.
 
-### 风险和边界控制
+Run tests:
 
-Leo 会关注安全、隐私、数据处理、外部依赖、失败模式、边界条件和真实使用中的运营风险。
+```bash
+uv run pytest tests/my_team
+```
 
-### 技术设计
+Run lint and type checks for changed files:
 
-Ada 会基于目标 workspace 的实际状态提出技术方案，尽量复用现有代码结构，避免不必要的重构和复杂抽象。
+```bash
+uv run pre-commit run --files <paths>
+```
 
-### 任务拆解
+Preview the npm package:
 
-Miles 会把规格和设计转化为可执行任务，帮助 Devin 聚焦实现顺序、修改范围和验证方式。
+```bash
+npm pack --dry-run
+```
 
-### 代码实现
+## License
 
-Devin 负责在隔离工作区内完成代码修改，并遵守目标 workspace 的边界，不读取运行日志，不修改无关文件。
+MIT
 
-### 测试验证
-
-Tess 负责根据改动选择合适的验证方式，包括单元测试、局部运行、命令级检查或手工验证说明。
-
-### 代码审查
-
-Quinn 负责审查实际 diff、测试结果和任务目标，输出阻塞问题、非阻塞问题、缺失测试和合并判断。
-
-### 最终交付报告
-
-Iris 会把团队成果转换为老板可读的交付说明，强调结果、满足度、演示路径和后续建议。
-
-### 项目上下文保存
-
-OPC 支持按项目保存上下文，使老板可以回到某个项目继续要求团队优化，而不是每次从零开始。
-
-### 员工提示词编辑
-
-每个员工的 soul 和 system suffix 都独立存放。用户可以根据自己的公司风格、质量标准和业务偏好继续调整员工职责。
-
-### 工作流可视化
-
-OPC 可以展示当前团队工作流，让用户理解从老板需求到最终交付之间经过了哪些角色和质量节点。
-
-### 实时运行反馈
-
-团队执行任务时，OPC 会展示员工状态、任务进展和 token 消耗，让老板知道当前是谁在工作、谁在等待、工作是否仍在推进。
-
-## 功能边界
-
-OPC 不是简单的聊天机器人，也不是单一代码生成器。它强调组织协作、职责隔离和交付质量。
-
-同时，OPC 也不会试图替代真实公司的全部运营能力。它更适合作为个人或小团队的产品开发助手，帮助用户从业务想法走到可演示、可测试、可继续迭代的软件成果。
-
-OPC 的设计重点是：
-
-- 把需求变成规格。
-- 把规格变成实现。
-- 把实现经过测试和审查。
-- 把过程结果转换成老板能理解的交付。
-
-这也是 OPC 和普通 code agent 最大的区别：它不只是写代码，而是尝试模拟一个小型产品公司的工作方式。
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
