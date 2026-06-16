@@ -18,6 +18,7 @@ from openhands.sdk.event import (
     ActionEvent,
     AgentErrorEvent,
     ConversationStateUpdateEvent,
+    HookExecutionEvent,
     MessageEvent,
     ObservationEvent,
     PauseEvent,
@@ -231,6 +232,10 @@ EVENT_VISUALIZATION_CONFIG: dict[type[Event], EventVisualizationConfig] = {
         title="Agent Error",
         color=_ERROR_COLOR,
         show_metrics=True,
+    ),
+    HookExecutionEvent: EventVisualizationConfig(
+        title="Hook Execution",
+        color=_SYSTEM_COLOR,
     ),
     PauseEvent: EventVisualizationConfig(
         title="User Paused",

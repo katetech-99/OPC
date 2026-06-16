@@ -1,0 +1,63 @@
+{
+  "name": "@katetech-99/opc",
+  "version": "0.1.2",
+  "description": "One Person Company CLI powered by OpenHands SDK.",
+  "type": "commonjs",
+  "license": "MIT",
+  "homepage": "https://github.com/katetech-99/OPC#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/katetech-99/OPC.git"
+  },
+  "bugs": {
+    "url": "https://github.com/katetech-99/OPC/issues"
+  },
+  "keywords": [
+    "ai-agent",
+    "openhands",
+    "opc",
+    "one-person-company",
+    "cli"
+  ],
+  "readmeFilename": "README.md",
+  "bin": {
+    "opc": "./bin/opc.js"
+  },
+  "files": [
+    "README.md",
+    "bin/",
+    "my_team/*.py",
+    "my_team/*.mjs",
+    "my_team/employees/**/*.py",
+    "my_team/employees/profiles/**/*.md",
+    "openhands-agent-server/openhands/**/*.py",
+    "openhands-agent-server/pyproject.toml",
+    "openhands-sdk/openhands/**/*.py",
+    "openhands-sdk/openhands/**/*.j2",
+    "openhands-sdk/openhands/**/*.md",
+    "openhands-sdk/openhands/**/py.typed",
+    "openhands-sdk/pyproject.toml",
+    "openhands-tools/openhands/**/*.py",
+    "openhands-tools/openhands/**/*.js",
+    "openhands-tools/openhands/**/*.j2",
+    "openhands-tools/openhands/**/*.md",
+    "openhands-tools/openhands/**/py.typed",
+    "openhands-tools/pyproject.toml",
+    "openhands-workspace/openhands/**/*.py",
+    "openhands-workspace/openhands/**/*.md",
+    "openhands-workspace/openhands/**/py.typed",
+    "openhands-workspace/pyproject.toml",
+    "pyproject.toml",
+    "uv.lock"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {
+    "@google/stitch-sdk": "^0.3.5",
+    "undici": "^7.27.2"
+  }
+}

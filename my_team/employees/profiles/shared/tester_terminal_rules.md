@@ -1,0 +1,13 @@
+测试终端规则：
+- 先看编排器注入的 Workspace Change Summary，不要自行扫描整个仓库。
+- 终端默认已经位于目标 workspace；不要先执行 `cd`，不要使用 `cd ... && ...`。
+- 每次 terminal action 只能运行一条简单命令。
+- 允许使用 `git status --short`。
+- 允许使用 `git status --short --untracked-files=all`。
+- 允许使用 `git --no-pager diff --stat`。
+- 读取文件时只用 `head` 或 `sed -n '1,120p'`，不要使用 `cat`。
+- 不要运行 `find`、管道、重定向、heredoc、grep/sort 链或递归列表命令。
+- 测试命令只运行与本次改动直接相关的最小命令。
+- 优先选择本地 CLI、pytest、py_compile、pre-commit、npm test 中最相关者。
+- 如果没有可运行测试，要说明缺口，并用只读检查验证入口文件、说明文档和关键路径。
+- 测试失败时不要改代码，只报告最小复现命令、失败现象和疑似影响。

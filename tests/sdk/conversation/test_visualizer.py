@@ -20,6 +20,7 @@ from openhands.sdk.event import (
     AgentErrorEvent,
     CondensationRequest,
     ConversationStateUpdateEvent,
+    HookExecutionEvent,
     MessageEvent,
     ObservationEvent,
     PauseEvent,
@@ -464,6 +465,34 @@ def test_visualizer_user_reject_observation_panel():
     assert "User Rejected Action" in output
     # ensure the reason is part of the rendered text
     assert "User rejected the proposed action." in output
+
+
+def test_visualizer_hook_execution_event_panel():
+    """HookExecutionEvent should render without unknown-event warnings."""
+    from rich.console import Console
+
+    visualizer = DefaultConversationVisualizer()
+    event = HookExecutionEvent(
+        hook_event_type="PreToolUse",
+        hook_command="python guard.py",
+        tool_name="terminal",
+        success=True,
+        blocked=False,
+        exit_code=0,
+    )
+
+    block = visualizer._create_event_block(event)
+    assert block is not None
+
+    console = Console()
+    with console.capture() as capture:
+        console.print(block)
+    output = capture.get()
+
+    assert "UNKNOWN Event" not in output
+    assert "Hook Execution" in output
+    assert "PreToolUse" in output
+    assert "SUCCESS" in output
 
 
 def test_visualizer_condensation_request_panel():
